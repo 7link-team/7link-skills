@@ -28,7 +28,7 @@ Compare designs, parameters, and implementation to inventory every field occurre
 | Integer | Ends, adjacent values, zero, negatives, missing and null, nonintegers, limits, formats, and overflow |
 | Decimal, currency, and measured quantities | Integer and fractional limits, units, smallest unit, excess precision, sign and rounding, accumulation and reconciliation |
 | Text | Empty, missing and null, trimming, length limits in bytes or characters, case, ordinary punctuation, Unicode, emoji, and right-to-left text |
-| Date and time | Day and year boundaries, month ends, leap dates, time zones and daylight saving, actual storage limits, and round-trip tests for relevant historical or future dates |
+| Date and time | Same instant sent with different offsets, display in several client time zones, date-only values near midnight, day and year boundaries, month ends, leap dates, time zones and daylight saving, actual storage limits, and round-trip tests for relevant historical or future dates |
 | Boolean and enum | Supported and undefined values, missing and null, serialization, and old-client compatibility when enums change |
 | Collection | Empty, null, single item, limits, order, duplicates, null members, and declared nesting |
 | Pagination | First, last, overflow, zero and negative sizes or offsets, empty results, updates during traversal, and deep-page costs |

@@ -18,6 +18,8 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
     code.md
     data.md        # databases, files, caches, pipelines
     access-control.md  # menu, interface, data permission matrix
+    design.md          # principles and patterns
+    distributed.md     # cluster, lock, worker ID, Snowflake, time zone
     contract.md    # OpenAPI, GraphQL, protobuf, public API, CLI
   scripts/
   passed/
