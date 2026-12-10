@@ -7,6 +7,8 @@
 - Derive legal transitions, expected rejections, repeated actions, cancellations, recovery, and end states from the state machine. Assert user feedback and synchronous or asynchronous side effects. Reuse the shared baseline for lists, forms, and other common capabilities, then cover module-specific behavior.
 - Check that users can reach the entry point and complete the primary task. Verify relevant default, loading, empty, error, permission, and extreme-content states. Use the project's supported platform matrix: device, operating system, browser or runtime, viewport or terminal, input method, zoom, and accessibility. Record the actual locale, platform, and interaction outcomes. For non-UI consumers such as library callers, CLI users, or downstream data consumers, check discoverability, error messages, help or documentation, and the first successful use.
 
+For web and other UIs with addressable views, verify route and URL synchronization, URL state, deep links, and sharing with [Web URLs and routing](web-url-routing.md).
+
 Link requirement IDs to views or components, operations or jobs, state definitions, and cases. Compare overview and feature-level documents, diagrams and transition tables, and prototypes and implementation. Apply the actual delivery contract when a design artifact is missing. Cover interruption and recovery using [Risk patterns](risk-patterns.md).
 
 ## Terminology across a workflow

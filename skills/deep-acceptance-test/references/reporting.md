@@ -20,6 +20,7 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
     access-control.md  # menu, interface, data permission matrix
     design.md          # principles and patterns
     distributed.md     # cluster, lock, worker ID, Snowflake, time zone
+    url-routing.md     # routes, URL state, deep links, sharing
     contract.md    # OpenAPI, GraphQL, protobuf, public API, CLI
   scripts/
   passed/
