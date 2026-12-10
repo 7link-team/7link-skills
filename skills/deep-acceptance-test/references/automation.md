@@ -17,6 +17,6 @@ Map test cases to existing tests, frameworks, assertions, release gates, and gap
 
 ## Run and verify
 
-Run the selected smoke checks, then the remaining cases and gates. Group parallel runs by independent data, accounts, queues, and resources. Give performance runs comparable resources. Record commands, exit codes, start and finish, attempts, test reports, and coverage mappings. Diagnose environment and harness failures separately. Rerun affected batches after correcting setup and keep the original observations.
+Run the selected smoke checks, then the remaining cases and gates. Group parallel runs by independent data, accounts, queues, and resources. Give performance runs comparable resources. Record commands, exit codes, start and finish, attempts, test reports, and coverage mappings. Collect code coverage per suite on the candidate build where the project supports it, as described in [Coverage analysis](coverage-analysis.md). Diagnose environment and harness failures separately. Rerun affected batches after correcting setup and keep the original observations.
 
 Confirm findings against runtime behavior, generated artifacts, source and call sites, or the baseline. Check for environment and test errors. Group confirmed findings by cause and record the scope searched. If authorized to fix a defect, add an independently derived regression assertion and rerun the original case, related instances, impacted paths, and applicable gates.

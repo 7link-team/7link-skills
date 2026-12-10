@@ -13,10 +13,11 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   04-test-cases.md
   05-execution.md
   06-regression-scope.md
+  07-coverage-analysis.md
   audits/
     code.md
-    sql.md
-    openapi.md
+    data.md        # databases, files, caches, pipelines
+    contract.md    # OpenAPI, GraphQL, protobuf, public API, CLI
   scripts/
   passed/
     results.md
@@ -30,17 +31,18 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
 
 Create both `passed/` and `failed/`. For a severity with no confirmed findings, record that in its file. Map existing project grades in the summary and use the agreed file names. Save redacted evidence or stable authorized references with access conditions. Use relative links across reports.
 
-Add applicable specialist reports such as design, defensive security, end-to-end, performance, compatibility, and observability. Document excluded review areas and reasons in the coverage matrix. Save generated scripts and run instructions or link to versioned project scripts. Link related review observations to one confirmed finding.
+Name audit files after the areas actually reviewed for the system profile. Add applicable specialist reports such as design, AI evaluation, defensive security, end-to-end, performance, compatibility, and observability. Document excluded review areas and reasons in the coverage matrix. Save generated scripts and run instructions or link to versioned project scripts. Link related review observations to one confirmed finding.
 
 | Output | Content |
 | --- | --- |
-| `00-summary.md` | Target, build, time, environment, scope, sampling, dependencies, release gates and their sources, result, counts, blockers, residual risk, and retest order |
+| `00-summary.md` | Target, system profiles, build, time, environment, scope, sampling, dependencies, release gates and their sources, result, counts, one-line coverage summary, blockers, residual risk, and retest order |
 | `01-coverage.md` | Criterion or requirement, platform, role, module, validation layer, method, priority, required flag, expected and actual result, status, and evidence or finding. Include denominator, sampling, and exclusions |
 | `02-gaps.md` | `BLOCKED`, `NOT_RUN`, `SKIPPED`, and `N/A` entries, unresolved expectations, variability, and residual risks. Include impact and the next practical check |
-| `03-acceptance-checklist.md` | Acceptance IDs, sources, capabilities, roles, flows, end states, side effects, mandatory gates, required evidence, A1–A8 applicability, and cases |
+| `03-acceptance-checklist.md` | Acceptance IDs, sources, capabilities, roles, flows, end states, side effects, mandatory gates, required evidence, A1–A10 applicability, and cases |
 | `04-test-cases.md` | Case and criterion IDs, type, platform, module, priority, method, prerequisites, data, steps, independently derived expectations, cleanup, automation or manual tags, smoke and regression tags, results and links |
 | `05-execution.md` | Script and environment versions, discovery, qualification, positive and negative examples, commands, exit codes, batches, test reports, retries, environment issues, and manual cases |
 | `06-regression-scope.md` | Round, candidate, baselines, cumulative and round deltas, fix and dependency map, change → impact → cases, inclusion and exclusion, reused evidence, scope expansion, and defect retest status |
+| `07-coverage-analysis.md` | Risk tiers, recommended and gated targets, actual coverage per dimension with denominators, baseline delta, uncovered critical items, weak assertions, measurement limits, and recommendations. See [Coverage analysis](coverage-analysis.md) |
 | `audits/<area>.md` | Scope, build, checks, denominator, contract, evidence, confirmed findings, and open leads |
 | `passed/results.md` | Passed IDs, safeguard or acceptance criteria, validation layer, observations, evidence, and limitations |
 | `failed/S*-*.md` | One section per confirmed defect, linked cases, related instances, and scope searched |

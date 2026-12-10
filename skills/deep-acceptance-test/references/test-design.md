@@ -26,13 +26,15 @@ Compare designs, parameters, and implementation to inventory every field occurre
 | Type | Representative cases |
 | --- | --- |
 | Integer | Ends, adjacent values, zero, negatives, missing and null, nonintegers, limits, formats, and overflow |
-| Decimal and money | Integer and fractional limits, smallest unit, excess precision, sign and rounding, accumulation and reconciliation |
+| Decimal, currency, and measured quantities | Integer and fractional limits, units, smallest unit, excess precision, sign and rounding, accumulation and reconciliation |
 | Text | Empty, missing and null, trimming, length limits in bytes or characters, case, ordinary punctuation, Unicode, emoji, and right-to-left text |
 | Date and time | Day and year boundaries, month ends, leap dates, time zones and daylight saving, actual storage limits, and round-trip tests for relevant historical or future dates |
 | Boolean and enum | Supported and undefined values, missing and null, serialization, and old-client compatibility when enums change |
 | Collection | Empty, null, single item, limits, order, duplicates, null members, and declared nesting |
 | Pagination | First, last, overflow, zero and negative sizes or offsets, empty results, updates during traversal, and deep-page costs |
 | File or rich content | Empty, small, actual upper size and above, declared type and filename behavior, duplicate names, interrupted recovery and cleanup |
+| Structured payload (JSON, YAML, XML, binary) | Malformed input, unknown and duplicate fields, deep nesting, wrong types, encoding and byte order, size limits, and version markers |
+| Identifier, path, or URL | Empty, maximum length, reserved characters, case sensitivity, relative and absolute forms, traversal attempts, and nonexistent targets |
 | Range pair | Either end missing, both absent, equal or reversed endpoints, out-of-range endpoints, and maximum span |
 
 Treat concurrency and timing, roles and authorization, and network conditions as workflow-level cases linked to affected inputs. For money, files, concurrency, or permissions with irreversible impact, document the verification and any gaps. Check for missing fields, misclassified inputs, and unexplained exclusions. [API and defensive security](api-security.md)

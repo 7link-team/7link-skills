@@ -2,6 +2,8 @@
 
 ## Performance and capacity
 
+Apply the sections that fit the [system profile](system-profiles.md). For software the project does not operate, such as libraries, CLIs, desktop apps, or firmware, measure startup time, per-call latency, memory and CPU footprint, artifact size, and power or battery use where relevant. Replace service telemetry with the diagnostics users and integrators actually receive.
+
 - Record build, hardware, topology, data volume and distribution, cache state, warm-up and measurement windows, request mix, concurrency or arrival rate, sample size, and dependencies. Capture throughput, errors, latency percentiles, and resource use. Compare relevant user response time, database work, queue lag, and cross-client propagation. Distinguish normal, peak, and sustained load. Set duration, resource ceilings, and stop thresholds.
 - Compare like-for-like environments, data, load, and collection methods. Report baseline, measured values, and variability. Apply the project's threshold and method to determine SLO compliance. If the threshold is missing, report the measurement and the unresolved acceptance criterion.
 - Localize delay to the client, service, database, queue, or dependencies. Use traces, query plans, lock waits, and CPU, memory, or pool utilization as applicable. Record how the test environment differs from the deployment.
@@ -19,6 +21,6 @@ Follow a representative success and an expected application failure through the 
 
 ## Release gates
 
-Enumerate applicable gates from CI, project scripts, and release checklists. Expand dependencies in the root and submodules and look for separately configured checks. These can include unit and integration suites, supported database engines, dependency review, generation drift, API baselines, migrations, and performance. Record whether evidence came from CI, this round's rerun, static inspection, or a blocked check.
+Enumerate applicable gates from CI, project scripts, and release checklists. Expand dependencies in the root and submodules and look for separately configured checks. These can include unit and integration suites, coverage thresholds, supported runtimes and data store engines, dependency review, generation drift, API baselines, migrations, and performance. Record whether evidence came from CI, this round's rerun, static inspection, or a blocked check.
 
-Check frozen artifacts where they exist. Examples include generated fingerprints, schema or migration locks, OpenAPI inventories, query plans, performance budgets, and coverage gates. Regenerate in an isolated copy when needed. Distinguish approved compatibility changes from unintended drift. Use measurements or documented cost estimates to support claims about unbounded work, slow queries, pagination, long-running exports, or growing memory and connections. Apply project thresholds for pass or fail.
+Check frozen artifacts where they exist. Examples include generated fingerprints, schema or migration locks, OpenAPI inventories, query plans, performance budgets, and coverage gates. See [Coverage analysis](coverage-analysis.md). Regenerate in an isolated copy when needed. Distinguish approved compatibility changes from unintended drift. Use measurements or documented cost estimates to support claims about unbounded work, slow queries, pagination, long-running exports, or growing memory and connections. Apply project thresholds for pass or fail.

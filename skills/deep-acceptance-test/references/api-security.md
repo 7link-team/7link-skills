@@ -1,12 +1,24 @@
-# API Contracts and Defensive Security
+# Interface Contracts and Defensive Security
 
 ## Reconcile the published contract and runtime
 
-For an HTTP service that publishes or requires OpenAPI, obtain or generate the final JSON or YAML for the candidate build. Record its version or digest, generation command, spec version, and provenance. If the expected artifact is unavailable, record the affected scope as blocked. If the project uses a different contract format, compare that contract with registered routes, configured gateway behavior, and client usage.
+Identify the contract for the [system profile](system-profiles.md):
+
+| Interface | Contract artifact | Runtime side to compare |
+| --- | --- | --- |
+| HTTP API | OpenAPI JSON or YAML | Registered routes, middleware, gateway rules |
+| GraphQL | SDL schema, persisted queries | Resolvers, directives, authorization |
+| gRPC or RPC | `.proto` or IDL files | Service implementations, interceptors |
+| Events and webhooks | AsyncAPI, schema registry entries | Producers, consumers, serializers |
+| Library or SDK | Exported symbols, type declarations, API reports, documentation | Built package contents and behavior |
+| CLI | Help output, documented flags, exit codes, output formats, config schema | Installed binary behavior |
+| File or data format | Format specification, sample files, schema | Readers and writers in each supported version |
+
+Obtain or generate the final contract artifact for the candidate build. Record its version or digest, generation command, spec version, and provenance. If the expected artifact is unavailable, record the affected scope as blocked. The steps below use OpenAPI terms. Apply the equivalent concepts for other interfaces.
 
 1. Inventory all in-scope operations. Normalize only documented prefixes and path variables, then match each `METHOD /path` to its implementation. Record undocumented routes, stale operations, duplicate `operationId` values, conflicts, and justified exclusions. Use a structured inventory for complete comparison and document the runtime sample and denominator.
 2. Compare method semantics, paths, parameters, defaults, nullability, array encoding, request bodies, content types, response schemas, status codes, errors, pagination, filtering, and sorting. Check the applicable OpenAPI version, inherited and operation-level security, and declared versus implemented access. Check shared schemas and read/write visibility where they affect a client contract.
-3. Compare against the published compatibility baseline. Look for removals, renames, narrowed inputs, enum or serialization changes, and altered success or error behavior. Record generated SDK or client impact. For contracts covering webhooks, messages, real-time channels, or other protocols, verify versioning, duplicate delivery, correlation, and recovery.
+3. Compare against the published compatibility baseline. Look for removals, renames, narrowed inputs, enum or serialization changes, and altered success or error behavior. Record generated SDK, client, or downstream consumer impact. For libraries, check the change against semantic versioning and the deprecation policy. For contracts covering webhooks, messages, real-time channels, or other protocols, verify versioning, duplicate delivery, correlation, and recovery.
 4. Use existing contract tests and ordinary product operations to verify actual behavior, validation, and business boundaries. Cite the contract line or JSON Pointer, route, observed evidence, and client impact. For write operations, verify the idempotency scope, response, and actual side effects.
 
 ## Verify defensive controls
