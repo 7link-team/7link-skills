@@ -16,6 +16,7 @@ Select the dimensions that apply to the [system profile](system-profiles.md). Re
 | Interface or contract coverage | Inventoried operations, commands, exported symbols, events, or schema fields | Contract inventory compared with executed contract or integration tests |
 | State and transition coverage | Defined states and legal transitions, plus key illegal transitions | State-machine cases compared with the transition table |
 | Input partition and boundary coverage | Inventoried fields multiplied by their equivalence classes and boundaries | Input inventory in [Test design](test-design.md) |
+| Permission matrix coverage | Subject × resource × action cells, plus data-scope types × read and write paths | Executed cells compared with [Access control](access-control.md) matrix, with `UNDEFINED` cells counted as gaps |
 | Risk-pattern coverage | Applicable A1–A10 signals | [Risk patterns](risk-patterns.md) entries with evidence |
 | Platform and configuration coverage | The supported matrix: OS, browser, device, runtime, data store engine, locale, and shipped flag states | Executed matrix cells compared with the supported matrix, sampling stated |
 | Data coverage (pipelines, AI) | Source partitions, record types, evaluation-set slices | Reconciliation and evaluation reports per slice |
@@ -28,7 +29,7 @@ Select the dimensions that apply to the [system profile](system-profiles.md). Re
 
 | Tier | Typical scope | Requirement and transition coverage | Code coverage on scope (line / branch) | Changed-code coverage | Assertion strength |
 | --- | --- | --- | --- | --- | --- |
-| T1 Critical | Money, authorization and isolation, data integrity, irreversible actions, core state machines, safety functions | 100% of mandatory `AC` items. All legal transitions and key illegal ones | ≥ 90% / ≥ 85% | ≥ 90% branch | Mutation score ≥ 70% where tooling exists. Otherwise, sensitivity runs on every critical assertion |
+| T1 Critical | Money, authorization and isolation, data integrity, irreversible actions, core state machines, safety functions | 100% of mandatory `AC` items. All legal transitions and key illegal ones. 100% of permission-matrix cells for write, export, and sensitive-data operations, and every data-scope type × read path | ≥ 90% / ≥ 85% | ≥ 90% branch | Mutation score ≥ 70% where tooling exists. Otherwise, sensitivity runs on every critical assertion |
 | T2 Core | Primary user workflows, public contracts, shared domain logic | 100% of mandatory `AC` items. Core transitions | ≥ 80% / ≥ 70% | ≥ 80% line | Sensitivity runs on representative assertions |
 | T3 Supporting | Secondary features, admin tools, internal utilities | Sampled, with sampling stated | ≥ 60% / ≥ 50% | ≥ 70% line | Spot checks |
 | T4 Low risk | Generated code, simple configuration, layout-only UI, deprecated paths | Smoke only | No code target. Rely on other layers | Not tracked | Not required |

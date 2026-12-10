@@ -21,7 +21,7 @@ Plan two or three rounds for a typical release. Adjust the number to the project
 | Defect retest | Original failure steps, comparable before and after evidence, same-cause instances, adjacent boundaries, side effects, and related regression |
 | Final acceptance | Real core workflows and mandatory gates on the final artifact, prior failed or unresolved required cases, and cumulative impact lacking current evidence |
 
-Expand to affected dependency domains for shared infrastructure, authorization, global settings, core state machines, money or data semantics, migrations, breaking contracts, toolchain changes, or inconsistent build evidence. Use a full run when scope cannot be bounded, the baseline is unusable, or project gates require it. Record exclusions and their evidence. Required cases without evidence remain unresolved.
+Expand to affected dependency domains for shared infrastructure, authorization and data-scope rules, organization hierarchy, global settings, core state machines, money or data semantics, migrations, breaking contracts, toolchain changes, or inconsistent build evidence. Use a full run when scope cannot be bounded, the baseline is unusable, or project gates require it. Record exclusions and their evidence. Required cases without evidence remain unresolved.
 
 ## Reuse evidence and close the candidate
 

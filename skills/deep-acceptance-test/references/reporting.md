@@ -17,6 +17,7 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   audits/
     code.md
     data.md        # databases, files, caches, pipelines
+    access-control.md  # menu, interface, data permission matrix
     contract.md    # OpenAPI, GraphQL, protobuf, public API, CLI
   scripts/
   passed/
@@ -84,7 +85,7 @@ Apply the project's definitions when specified. Assess observable impact, reacha
 Use `S3` by default for inconsistent terminology or naming alone. Cite the conflicting usages and the agreed name if known. If there is a demonstrated behavioral or compatibility failure, grade that failure by impact. For findings at the same level, order by reachability, reversibility, and scope. Apply explicit project release gates.
 
 - **Pass** requires evidence for every mandatory result and gate and resolution of key blockers and gaps.
-- **Fail** applies when a mandatory criterion or gate fails or a confirmed issue meets the project's blocking rules. Confirmed S0/S1 findings or failed critical invariants block by default.
+- **Fail** applies when a mandatory criterion or gate fails or a confirmed issue meets the project's blocking rules. Confirmed S0/S1 findings or failed critical invariants block by default. Any confirmed unauthorized access to another user's data blocks unless an explicit, authorized waiver covers it.
 - **Pending or insufficient evidence** applies when key criteria lack evidence or remain undecided and no blocking failure is already confirmed. Record conditional acceptance only when an authorized waiver covers the risk, conditions, and retest.
 
 Use one sentence for the overall decision and link its evidence and report index.
