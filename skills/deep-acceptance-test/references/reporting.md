@@ -14,14 +14,14 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   05-execution.md
   06-regression-scope.md
   07-coverage-analysis.md
-  audits/
-    code.md
-    data.md        # databases, files, caches, pipelines
-    access-control.md  # menu, interface, data permission matrix
+  audits/              # only the areas reviewed for this system profile
+    code.md            # code and architecture
     design.md          # principles and patterns
+    data.md            # databases, files, caches, pipelines
+    contract.md        # OpenAPI, GraphQL, protobuf, public API, CLI
+    access-control.md  # menu, interface, data permission matrix
     distributed.md     # cluster, lock, worker ID, Snowflake, time zone
     url-routing.md     # routes, URL state, deep links, sharing
-    contract.md    # OpenAPI, GraphQL, protobuf, public API, CLI
   scripts/
   passed/
     results.md
@@ -76,7 +76,7 @@ Use stable IDs such as `DEF-001`.
 
 ## Severity and decision
 
-Apply the project's definitions when specified. Assess observable impact, reachability, and reversibility. Track test priority and remediation order separately.
+Apply the project's definitions when specified. Otherwise, use the area-specific defaults in [Access control](access-control.md), [Distributed baseline](distributed-baseline.md), and [Web URLs and routing](web-url-routing.md) for those areas, and the table below for everything else. Assess observable impact, reachability, and reversibility. Track test priority and remediation order separately.
 
 | Level | Default impact |
 | --- | --- |

@@ -32,7 +32,7 @@ Test three layers separately. A pass in one layer is not evidence for another.
 ## Build the permission matrix
 
 1. **Inventory the subjects.** List the roles, permission sets, organizational scopes, tenants, and special identities for the system. Organizational scopes include department, team, region, and project. Special identities include unauthenticated users, disabled or expired accounts, super administrators, service and system accounts, delegated or impersonating users, temporary grants, and users holding several roles. State the project's rule for combining multiple roles, for example union or most-restrictive.
-2. **Inventory the resources and actions.** Start from the menu or route configuration and the interface contract inventory in [API and defensive security](api-security.md). Include list, detail, create, update, delete, bulk actions, import, export, download, print, share, approve, and any custom actions.
+2. **Inventory the resources and actions.** Start from the menu or route configuration and the interface contract inventory in [Interface contracts and defensive security](api-security.md). Include list, detail, create, update, delete, bulk actions, import, export, download, print, share, approve, and any custom actions.
 3. **Define the expected outcome for each cell.** Each cell is one of:
    - `ALLOW`
    - `DENY`, with the documented status or behavior

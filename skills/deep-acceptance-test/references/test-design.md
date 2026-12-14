@@ -37,4 +37,4 @@ Compare designs, parameters, and implementation to inventory every field occurre
 | Identifier, path, or URL | Empty, maximum length, reserved characters, case sensitivity, relative and absolute forms, traversal attempts, and nonexistent targets |
 | Range pair | Either end missing, both absent, equal or reversed endpoints, out-of-range endpoints, and maximum span |
 
-Treat concurrency and timing, roles and authorization, and network conditions as workflow-level cases linked to affected inputs. For money, files, concurrency, or permissions with irreversible impact, document the verification and any gaps. Check for missing fields, misclassified inputs, and unexplained exclusions. [API and defensive security](api-security.md)
+Treat concurrency and timing, roles and authorization, and network conditions as workflow-level cases linked to affected inputs. For money, files, concurrency, or permissions with irreversible impact, document the verification and any gaps. Check for missing fields, misclassified inputs, and unexplained exclusions. [Interface contracts and defensive security](api-security.md)

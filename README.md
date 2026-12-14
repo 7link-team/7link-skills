@@ -4,7 +4,7 @@ A collection of independently installable Agent Skills.
 
 | Skill | Purpose |
 | --- | --- |
-| [deep-acceptance-test](skills/deep-acceptance-test/SKILL.md) | Evidence-based release acceptance for any software type (services, clients, libraries, CLIs, pipelines, AI features, IaC, firmware): design, code, data, interface contracts, end-to-end workflows, risk-tiered coverage analysis, and targeted regression |
+| [deep-acceptance-test](skills/deep-acceptance-test/SKILL.md) | Evidence-based release acceptance for any software type (services, clients, libraries, CLIs, pipelines, AI features, IaC, firmware): design, code, data, interface contracts, menu/interface/data permissions, web URL state, design principles, distributed baseline (Snowflake IDs, UTC), end-to-end workflows, risk-tiered coverage analysis, and targeted regression |
 
 ## Discover and install
 

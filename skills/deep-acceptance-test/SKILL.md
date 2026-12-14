@@ -35,13 +35,13 @@ After the build and initial scope are fixed, the code, data, contract, and desig
 | Review area | Reference |
 | --- | --- |
 | System type, entry points, contracts, and end states | [System profiles](references/system-profiles.md) |
-| Web URLs, routing, URL state, deep links, and shareable views | [Web URLs and routing](references/web-url-routing.md) |
 | Requirements, terminology, usability, and user workflows | [Design and end-to-end testing](references/design-e2e.md) |
-| Design principles (SOLID, LoD, composition, DRY/KISS/YAGNI) and design patterns | [Design principles and patterns](references/design-principles.md) |
-| Cluster readiness, distributed locks, Snowflake IDs with dynamic worker IDs, and unified UTC time | [Distributed baseline](references/distributed-baseline.md) |
-| Code, architecture, reuse, dependencies, data stores, and data integrity | [Code, architecture, and data](references/code-data.md) |
+| Web URLs, routing, URL state, deep links, and shareable views | [Web URLs and routing](references/web-url-routing.md) |
 | Menu, interface, and data permissions (row, field, scope) | [Access control](references/access-control.md) |
 | Interface contracts and defensive controls | [Interface contracts and defensive security](references/api-security.md) |
+| Code, architecture, reuse, dependencies, data stores, and data integrity | [Code, architecture, and data](references/code-data.md) |
+| Design principles (SOLID, LoD, composition, DRY/KISS/YAGNI) and design patterns | [Design principles and patterns](references/design-principles.md) |
+| Cluster readiness, distributed locks, Snowflake IDs with dynamic worker IDs, and unified UTC time | [Distributed baseline](references/distributed-baseline.md) |
 | Coverage targets by risk tier, measured coverage, and gaps | [Coverage analysis](references/coverage-analysis.md) |
 | Performance, reliability, observability, and gates | [Operational quality](references/operational-quality.md) |
 | Stable release, GA, or production readiness | [Production readiness](references/production-readiness.md) |
