@@ -56,6 +56,14 @@ For each function point, walk this checklist. Each applicable test point gets on
 | 14 | Compatibility | Old data, old clients, each supported engine or platform |
 | 15 | Non-functional | Performance thresholds, limits, and security input handling where the function point is exposed |
 
+While expanding the checklist, apply these rules:
+
+- **Every step of the main path yields at least one exception point.** Ask what can go wrong at that step: invalid input, a missing dependency, a permission change, a timeout, or a concurrent change. A five-step main path has at least five exception cases.
+- **Turn each business rule into given–when–then cases, then test combinations and conflicts.** Check what happens when two rules apply at once, and whether any rules contradict each other. Record contradictions as gaps in the requirements.
+- **Apply the [input and file baseline](input-baseline.md)** to every text field and upload point. Add the non-functional test points it infers from the feature type, even when the requirement is silent.
+- **Watch for under-generation.** A typical list, create, edit, and delete module with search, export, and permissions yields dozens of functional cases. A module that ends up with only a handful has an incomplete inventory or a skipped checklist. Recheck it before continuing. The count is a warning sign, never a target.
+- **Confirm thin requirements.** When the requirement sources are thin or ambiguous, show the function-point list to the user and confirm it before expanding. Mark any inferred behavior as `[inferred]` in the case.
+
 **Depth follows risk, but the inventory stays complete.** Use the tiers in [Coverage analysis](coverage-analysis.md):
 
 - **T1 and T2 function points:** apply the full checklist.
@@ -81,6 +89,7 @@ reports/deep-acceptance/case-library/
     reconciliation.md       # orphans in each direction, with their resolution
   modules/
     01-<module>.md          # FPs, each with its filled test-point checklist and case definitions
+  exports/                  # generated spreadsheets: <module>_functional + <module>_smoke, one pair per module
 ```
 
 - Case definitions in the library use the case block from [Report templates](report-templates.md), without the results table.

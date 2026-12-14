@@ -23,6 +23,7 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
     01-<module>.md
     02-<module>.md
   audits/              # only the areas reviewed for this system profile
+    case-review.md     # case lint, score, design-coverage self-check
     code.md            # code and architecture
     design.md          # principles and patterns
     data.md            # databases, files, caches, pipelines

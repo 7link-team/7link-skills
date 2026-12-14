@@ -27,7 +27,9 @@ For a planning or evidence-only request, deliver the requested checklist, test s
    - Build the feature, page, interface, code, data, and permission inventories, and reconcile them into function points.
    - Apply the test-point checklist to every function point.
    - Select cases for the round: full scope, or incremental scope traced from the git diff.
+   - Apply the [input and file baseline](references/input-baseline.md) to every text field and upload point.
    - Keep cases in the persistent case library. Never regenerate a few ad hoc cases.
+   - Review the case set with [Case review](references/case-review.md): lint, a score of at least 75 with no open high-severity issue, and the design-coverage self-check. Then export functional and smoke spreadsheets with `python scripts/export_cases.py`.
 
    Write the round's cases in `cases/<NN>-<module>.md` using the case template and granularity rules in [Report templates](references/report-templates.md): one behavior per case, numbered steps each with its expected result, and suite runs recorded as gates rather than cases. Give each case (`TC`) independently executable prerequisites, data, steps, expected outcomes, evidence, cleanup, and priority. Select smoke, regression, and automated runs from one case library. Convert findings from parallel reviews into acceptance criteria or cases where relevant. See [Test design](references/test-design.md).
 3. **Build and debug test scripts.** Reuse the project framework. Create fixtures, setup instructions, and a run manifest. Verify test discovery and case mapping, then run representative cases. Prove each intended assertion fails by introducing a controlled business discrepancy in an isolated fixture. Restore the fixture and rerun. Record manual cases and their procedure. See [Automation and execution](references/automation.md).
@@ -49,6 +51,8 @@ After the build and initial scope are fixed, the code, data, contract, and desig
 | Design principles (SOLID, LoD, composition, DRY/KISS/YAGNI) and design patterns | [Design principles and patterns](references/design-principles.md) |
 | Cluster readiness, distributed locks, Snowflake IDs with dynamic worker IDs, and unified UTC time | [Distributed baseline](references/distributed-baseline.md) |
 | Inventories, function points, test-point checklist, case library, full and incremental selection | [Case inventory](references/case-inventory.md) |
+| Text-field and file-upload baselines (special characters, injection, file names, spoofing) and inferred non-functional points | [Input and file baseline](references/input-baseline.md) |
+| Case lint, scored case review, design-coverage self-check | [Case review](references/case-review.md) |
 | Coverage targets by risk tier, measured coverage, and gaps | [Coverage analysis](references/coverage-analysis.md) |
 | Performance, reliability, observability, and gates | [Operational quality](references/operational-quality.md) |
 | Stable release, GA, or production readiness | [Production readiness](references/production-readiness.md) |
@@ -60,6 +64,7 @@ Reconcile `AC` → `TC` → run or manual result → evidence → defect. Before
 
 - [ ] Every numbered file, `cases/` module file, and `failed/` severity file exists and follows [Report templates](references/report-templates.md).
 - [ ] Inventories are reconciled with no unexplained orphans. Every in-scope function point has a filled test-point checklist and cases. The case library is updated.
+- [ ] `audits/case-review.md` shows the case set passed review, and the functional and smoke exports are regenerated from the current case files.
 - [ ] Every mandatory `AC` has its minimum case set. Every case has numbered steps with expected results.
 - [ ] Every case has exactly one standard status for this round. No `PARTIAL`. Reuse is recorded as provenance.
 - [ ] Every `FAIL` links a `DEF`. Every `DEF` has expected, actual, reproduction, evidence, and severity.
