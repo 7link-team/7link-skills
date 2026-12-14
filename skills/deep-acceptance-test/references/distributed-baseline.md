@@ -72,7 +72,7 @@ Run N instances, at least 3, each with M concurrent threads, for a sustained per
 
 | Layer | Requirement | How to verify |
 | --- | --- | --- |
-| Database | Server and session time zones are UTC, or the column type stores an absolute instant. Default values like `NOW()` produce UTC | Inspect server, session, and driver settings. Insert through the application and read back raw values |
+| Database | Server and session time zones are UTC, or the column type stores an absolute instant. Default values like `NOW()` produce UTC. Timestamp columns use a type whose range extends well beyond 2038 (see the 2038 note below) | Inspect server, session, and driver settings and the column types. Insert through the application and read back raw values |
 | Driver and ORM | The connection time zone is set explicitly. No implicit conversion happens through the host's default zone | Run the application with the host and runtime time zone set to non-UTC zones, at least one with a positive offset and one that observes DST. Stored values must not change |
 | Back end | The process uses UTC, or code never relies on the default zone. Time comes from an injectable clock. Calculations use instant types | Search for calls to the default time zone or local-date APIs in business code. Run tests under several `TZ` values |
 | API | Timestamps are ISO 8601 with `Z` or an explicit offset, or epoch milliseconds, as documented in the contract. Requests that carry offsets are accepted and normalized | Send the same instant with different offsets. Expect identical stored results |
@@ -81,6 +81,12 @@ Run N instances, at least 3, each with M concurrent threads, for a sustained per
 | Day-based reports and queries | Day, week, and month boundaries are computed in a declared zone, either the user's or the business's, then converted to UTC ranges | Query "today" and "this month" from different zones and compare with independently computed ranges |
 | Scheduling | Cron and timer zones are explicit. DST gaps and repeated hours have defined behavior | Simulate schedules across the DST start and end dates |
 | Logs, events, and audit | Timestamps are recorded in UTC with full precision across services | Correlate one request across services and check that the times are in order |
+
+**Year 2038 and time-type range.** Some engines' timestamp types, and any field holding epoch seconds in a signed 32-bit integer, cannot represent instants after 2038-01-19 03:14:07 UTC. Such types may also convert values through the session time zone.
+- Store instants in a type with a wide range, such as a date-time type that covers years up to 9999 or a 64-bit epoch value in milliseconds. Use millisecond precision where ordering matters.
+- If the chosen type stores no time zone, store UTC by convention, set the connection time zone to UTC, and document both choices.
+- Check database columns, ORM mappings, serialized formats, caches, message schemas, and device or firmware clocks for 32-bit epoch fields.
+- **Verify** by round-tripping instants after 2038, such as `2040-01-01T00:00:00Z` and the type's documented maximum, through write, read, API, display, and export. Long-lived values such as expiry dates, certificates, and scheduled jobs reach this range first.
 
 Connect these checks to [Risk patterns](risk-patterns.md) `A10` and the date and time input cases in [Test design](test-design.md).
 
