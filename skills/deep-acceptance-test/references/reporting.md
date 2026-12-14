@@ -2,7 +2,9 @@
 
 ## Archive each round
 
-Use the user's designated report root or the project's convention. Default to `reports/deep-acceptance/`. Use the user's or project's time zone and record the UTC offset. Add a sequence number for collisions. Archive retests separately and link back to the previous report and defect IDs.
+Use the user's designated report root or the project's convention. Default to `reports/deep-acceptance/`. Use the user's or project's time zone and record the UTC offset. Add a sequence number for collisions. Archive each retest as its own dated round with the same layout, with round type `Defect retest`, and link back to the previous report and defect IDs. Do not append ad hoc files such as `08-retest.md` to an earlier round.
+
+Every round uses this layout and the templates in [Report templates](report-templates.md). Always create every numbered file and every `failed/` file. When one does not apply, state that in the file.
 
 ```text
 reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
@@ -10,10 +12,13 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   01-coverage.md
   02-gaps.md
   03-acceptance-checklist.md
-  04-test-cases.md
-  05-execution.md
+  04-test-cases.md     # index: modules, counts, AC → TC trace
+  05-execution.md      # environment, gates, batches, qualification
   06-regression-scope.md
   07-coverage-analysis.md
+  cases/               # full test cases, one file per module
+    01-<module>.md
+    02-<module>.md
   audits/              # only the areas reviewed for this system profile
     code.md            # code and architecture
     design.md          # principles and patterns
@@ -22,7 +27,7 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
     access-control.md  # menu, interface, data permission matrix
     distributed.md     # cluster, lock, worker ID, Snowflake, time zone
     url-routing.md     # routes, URL state, deep links, sharing
-  scripts/
+  scripts/             # round scripts + README with run commands
   passed/
     results.md
   failed/
@@ -31,6 +36,9 @@ reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
     S2-medium.md
     S3-low.md
   evidence/
+    gates/             # one log per gate
+    TC-<MODULE>-<NNN>/ # per-case screenshots, responses, logs
+    DEF-<NNN>/         # reproduction evidence
 ```
 
 Create both `passed/` and `failed/`. For a severity with no confirmed findings, record that in its file. Map existing project grades in the summary and use the agreed file names. Save redacted evidence or stable authorized references with access conditions. Use relative links across reports.
@@ -43,7 +51,8 @@ Name audit files after the areas actually reviewed for the system profile. Add a
 | `01-coverage.md` | Criterion or requirement, platform, role, module, validation layer, method, priority, required flag, expected and actual result, status, and evidence or finding. Include denominator, sampling, and exclusions |
 | `02-gaps.md` | `BLOCKED`, `NOT_RUN`, `SKIPPED`, and `N/A` entries, unresolved expectations, variability, and residual risks. Include impact and the next practical check |
 | `03-acceptance-checklist.md` | Acceptance IDs, sources, capabilities, roles, flows, end states, side effects, mandatory gates, required evidence, A1–A10 applicability, and cases |
-| `04-test-cases.md` | Case and criterion IDs, type, platform, module, priority, method, prerequisites, data, steps, independently derived expectations, cleanup, automation or manual tags, smoke and regression tags, results and links |
+| `04-test-cases.md` | Module index with case counts by priority and status, and the `AC` → `TC` trace with a status rollup |
+| `cases/<NN>-<module>.md` | One block per case: fields, preconditions, test data, numbered steps with expected results, end state, cleanup, and per-round results with actual result, provenance, evidence, and defect |
 | `05-execution.md` | Script and environment versions, discovery, qualification, positive and negative examples, commands, exit codes, batches, test reports, retries, environment issues, and manual cases |
 | `06-regression-scope.md` | Round, candidate, baselines, cumulative and round deltas, fix and dependency map, change → impact → cases, inclusion and exclusion, reused evidence, scope expansion, and defect retest status |
 | `07-coverage-analysis.md` | Risk tiers, recommended and gated targets, actual coverage per dimension with denominators, baseline delta, uncovered critical items, weak assertions, measurement limits, and recommendations. See [Coverage analysis](coverage-analysis.md) |

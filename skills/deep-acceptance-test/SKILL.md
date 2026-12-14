@@ -23,7 +23,7 @@ For a planning or evidence-only request, deliver the requested checklist, test s
    - Check the applicability of A1–A10 in [Risk patterns](references/risk-patterns.md). Select full coverage, incremental regression, defect retesting, or final acceptance for this round, as described in [Release and regression scope](references/release-regression.md).
    - **If the system has more than one identity,** register "no unauthorized access to another user's data" as a mandatory, release-blocking `AC`. Verify it with the A/B swap tests in [Access control](references/access-control.md).
    - **For services, workers, pipelines, and event consumers,** register the [distributed baseline](references/distributed-baseline.md) items as mandatory `AC` entries: cluster readiness, Snowflake IDs with lock-based dynamic worker IDs, and UTC end to end. Project decision records or documented legacy exceptions may override them.
-2. **Write detailed test cases.** Give each case (`TC`) independently executable prerequisites, data, steps, expected outcomes, evidence, cleanup, and priority. Select smoke, regression, and automated runs from one case library. Convert findings from parallel reviews into acceptance criteria or cases where relevant. See [Test design](references/test-design.md).
+2. **Write detailed test cases.** Write them in `cases/<NN>-<module>.md` using the case template and granularity rules in [Report templates](references/report-templates.md): one behavior per case, numbered steps each with its expected result, and suite runs recorded as gates rather than cases. Give each case (`TC`) independently executable prerequisites, data, steps, expected outcomes, evidence, cleanup, and priority. Select smoke, regression, and automated runs from one case library. Convert findings from parallel reviews into acceptance criteria or cases where relevant. See [Test design](references/test-design.md).
 3. **Build and debug test scripts.** Reuse the project framework. Create fixtures, setup instructions, and a run manifest. Verify test discovery and case mapping, then run representative cases. Prove each intended assertion fails by introducing a controlled business discrepancy in an isolated fixture. Restore the fixture and rerun. Record manual cases and their procedure. See [Automation and execution](references/automation.md).
 4. **Execute the round.** Run smoke checks first. Then run the selected unit, integration, contract, platform, end-to-end, and operational checks and release gates. Give every selected case a result or a gap. Run core workflows through the actual consumer entry points and planned dependencies. If an environment or dependency is unavailable, record what it affects and continue with the other verified layers.
 5. **Adjudicate and report.** Verify suspected defects against the expected behavior and evidence. Group confirmed findings by cause and record the search scope. Analyze coverage by business risk tier: recommended targets, actual values with denominators, and uncovered critical items. See [Coverage analysis](references/coverage-analysis.md). Archive the checklist, cases, scripts, specialist reports, coverage, and outcomes. Summarize what remains to retest against the final release candidate. See [Reporting](references/reporting.md).
@@ -45,10 +45,18 @@ After the build and initial scope are fixed, the code, data, contract, and desig
 | Coverage targets by risk tier, measured coverage, and gaps | [Coverage analysis](references/coverage-analysis.md) |
 | Performance, reliability, observability, and gates | [Operational quality](references/operational-quality.md) |
 | Stable release, GA, or production readiness | [Production readiness](references/production-readiness.md) |
+| Report layout, file templates, case and defect formats | [Reporting](references/reporting.md) · [Report templates](references/report-templates.md) |
 
 ## Close the round
 
-Reconcile `AC` → `TC` → run or manual result → evidence → defect. Verify the counts, candidate build, and links. For release acceptance, confirm the following on the final candidate:
+Reconcile `AC` → `TC` → run or manual result → evidence → defect. Before delivering the report, confirm each item:
+
+- [ ] Every numbered file, `cases/` module file, and `failed/` severity file exists and follows [Report templates](references/report-templates.md).
+- [ ] Every mandatory `AC` has its minimum case set. Every case has numbered steps with expected results.
+- [ ] Every case has exactly one standard status for this round. No `PARTIAL`. Reuse is recorded as provenance.
+- [ ] Every `FAIL` links a `DEF`. Every `DEF` has expected, actual, reproduction, evidence, and severity.
+- [ ] Evidence for each executed case is under `evidence/`, or has a recorded external location and digest.
+- [ ] Counts in `00-summary.md` and `04-test-cases.md` match the case files. All links resolve. For release acceptance, confirm the following on the final candidate:
 
 - Mandatory gates and real core workflows pass.
 - Required defects are resolved.
