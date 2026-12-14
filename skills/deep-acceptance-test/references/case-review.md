@@ -4,7 +4,7 @@ Review the case set before executing it. A weak case set produces a weak accepta
 
 ## 1. Mechanical lint
 
-A script can check these. Every violation is listed and must be fixed. Lint results do not count toward the score.
+Run `python scripts/lint_cases.py <case files or dirs> --out audits/case-lint.md`. It checks the rules below. It also flags any function point with fewer cases than `--min-per-fp` (default 3) and any module with no smoke cases. It exits 1 while any high-severity issue remains. Review the rules the script cannot judge by hand. Every violation is listed and must be fixed. Lint results do not count toward the score.
 
 | Rule | Severity |
 | --- | --- |
