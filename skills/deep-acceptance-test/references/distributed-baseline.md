@@ -57,7 +57,11 @@ Run N instances, at least 3, each with M concurrent threads, for a sustained per
 ### 2.5 Storage, API, and clients
 
 - **Database.** Columns use the engine's 64-bit integer type, with no truncation in ORM mappings, caches, search indexes, or message schemas.
-- **API.** JSON APIs serialize 64-bit IDs as **strings**. Many JSON clients, including browsers, parse numbers as double-precision floats and lose precision above 2^53. Check the contract types, such as `type: string` in OpenAPI, request parsing of string IDs, and every client. Front-end code must never convert these IDs to numbers.
+- **API: transmit 64-bit IDs as strings.** Every Snowflake ID, and any other integer that can exceed 2^53, is serialized as a JSON **string**. This applies in responses, request bodies, query and path parameters, foreign-key fields, ID arrays, and nested objects. The reason is that many JSON clients, including browsers, parse JSON numbers as double-precision floats and silently round anything above 2^53.
+  - The contract declares these fields as strings, for example `type: string` in OpenAPI, not integers.
+  - The back end accepts string IDs in requests and does not emit them as numbers anywhere, including in error bodies, events, and webhooks.
+  - Clients store, compare, and send IDs as strings. They never convert IDs to numbers, and they never do arithmetic on them.
+  - **Verify** by round-tripping an ID above 2^53, such as `1234567890123456789`, through create, list, detail, update, URL, export, and re-import. Compare the ID character by character at each step.
 - **Exports.** Exported files format IDs as text so spreadsheet tools do not round them or switch to scientific notation.
 - **Security.** Snowflake IDs are predictable and are not secrets. Access to records by ID still requires the checks in [Access control](access-control.md).
 - **Legacy.** In legacy systems that still use auto-increment or UUIDs, verify the documented mapping or migration, and verify that old and new IDs do not collide.
