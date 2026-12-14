@@ -11,7 +11,7 @@ Plan two or three rounds for a typical release. Adjust the number to the project
 ## Select each round's cases
 
 1. Record the build, source commit, and comparison baseline. Compare the candidate with the last validated release baseline for cumulative impact and with the last tested build for changes in this round. For defect retesting, link the fix and affected paths to the defect ID. Include dependency locks, build settings, flags, permissions, data migrations, client support, contracts, integrations, and test or fixture changes.
-2. Trace each change to direct and transitive callers, shared rules and schemas, consumers, entry points, runtime settings, and telemetry. Record change → impact → test case and identify unresolved dependencies.
+2. Map the diff to function points and select cases with the incremental procedure in [Case inventory](case-inventory.md). Trace each change to direct and transitive callers, shared rules and schemas, consumers, entry points, runtime settings, and telemetry. Record change → impact → test case and identify unresolved dependencies.
 3. Take the union of applicable rows below and deduplicate by case ID. Prioritize gates, core workflows, irreversible risks, and outstanding retests.
 
 | Mode | Include |

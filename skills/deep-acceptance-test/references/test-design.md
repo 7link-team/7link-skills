@@ -2,6 +2,8 @@
 
 ## Start with the core checklist
 
+Derive the full case set with [Case inventory](case-inventory.md). This file supplies the case-design techniques and input boundaries used there.
+
 Give each acceptance criterion an `AC` ID with its source, platform, role, prerequisites, entry, handoffs, final state, feedback, side effects, recovery, and evidence. Identify mandatory criteria, environment needs, and the layer responsible for verification. Check that full workflows have an observable end state, failure recovery, and defined cross-platform handoffs.
 
 Derive checks from features, business rules, boundaries, error paths, and quality expectations. Then cross-check [high-impact patterns](risk-patterns.md) and record verifiable reasons for inapplicability. Required criteria need linked cases and evidence paths. Record missing expectations as unresolved.

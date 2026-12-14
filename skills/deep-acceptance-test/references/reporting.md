@@ -9,6 +9,7 @@ Every round uses this layout and the templates in [Report templates](report-temp
 ```text
 reports/deep-acceptance/
   defect-tracker.md    # current status and fix progress of every DEF, across rounds
+  case-library/        # inventories, function points, case definitions (see case-inventory.md)
 reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   00-summary.md
   01-coverage.md

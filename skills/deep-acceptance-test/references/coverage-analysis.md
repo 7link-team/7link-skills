@@ -8,6 +8,7 @@ Select the dimensions that apply to the [system profile](system-profiles.md). Re
 
 | Dimension | Denominator | Measured by |
 | --- | --- | --- |
+| Inventory coverage | Items in each inventory: features, pages and elements, operations, entry points, entity actions and transitions, permission cells | Items mapped to cases compared with all items, per inventory, from [Case inventory](case-inventory.md) |
 | Requirement or acceptance coverage | In-scope `AC` items, mandatory items tracked separately | `AC` → `TC` → result mapping in `01-coverage.md` |
 | Case execution coverage | Selected `TC` items for this round | Count of decided results (`PASS` + `FAIL`) compared with `BLOCKED`, `NOT_RUN`, and `SKIPPED` |
 | Code coverage (line, statement, branch, condition, function) | Instrumented source files after documented exclusions | Project coverage tool output for the candidate build |

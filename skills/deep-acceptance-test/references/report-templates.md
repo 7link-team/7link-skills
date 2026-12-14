@@ -7,6 +7,7 @@ Use these templates for every round. Write headings and prose in the report lang
 | Kind | Format | Rule |
 | --- | --- | --- |
 | Acceptance criterion | `AC-001` | Stable across rounds. Never renumber |
+| Function point | `FP-<MODULE>-001` | Stable. Defined in the case library. See [Case inventory](case-inventory.md) |
 | Module code | `AUTH`, `NOTIFY`, `BOARD`, … | 2–8 uppercase letters, defined in the `04-test-cases.md` index |
 | Test case | `TC-<MODULE>-001` | Stable across rounds. Retired cases keep their ID with status `N/A` and a reason |
 | Defect | `DEF-001` | Unique under the report root. Continue from the highest ID in `defect-tracker.md`. Never restart numbering in a new round. A defect seen again keeps its ID |
@@ -63,6 +64,7 @@ Scope: <features covered>. Shared fixtures: <fixture names and versions>.
 | Field | Value |
 | --- | --- |
 | AC | AC-007 |
+| Function point / test point | FP-AUTH-002 / #6 Permissions |
 | Priority | P0 / P1 / P2 |
 | Type | Functional / Negative / Boundary / Permission / State / Recovery / Compatibility / Performance / UI |
 | Layer | Unit / Integration / API / UI / E2E / Static |
