@@ -40,7 +40,7 @@ Record a state inventory for each page: every piece of state the user can change
 
 ## Keep the URL minimal
 
-- Omit parameters that are empty, null, or equal to their default. An initial page load with default state has a clean URL, such as `/orders`, not `/orders?q=&status=all&page=1&size=20&sort=`.
+- Omit parameters that are empty, null, or equal to their default. An initial page load with default state has a clean URL, such as `/records`, not `/records?q=&status=all&page=1&size=20&sort=`.
 - Resetting a filter to its default removes that parameter from the URL.
 - Use stable parameter order and normalized values, so that the same state always produces the same URL.
 - Keep URLs well under browser and gateway limits. The project's budget, or about 2,000 characters by default, is a reasonable guide. If a state exceeds the budget, store it server-side as a saved view with a short ID. Do not compress it into an unreadable blob.

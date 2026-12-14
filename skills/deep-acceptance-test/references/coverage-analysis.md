@@ -34,7 +34,7 @@ Select the dimensions that apply to the [system profile](system-profiles.md). Re
 | T3 Supporting | Secondary features, admin tools, internal utilities | Sampled, with sampling stated | ≥ 60% / ≥ 50% | ≥ 70% line | Spot checks |
 | T4 Low risk | Generated code, simple configuration, layout-only UI, deprecated paths | Smoke only | No code target. Rely on other layers | Not tracked | Not required |
 
-These defaults are starting points that may be adjusted. Safety-critical, medical, aviation, or automotive projects may require condition or MC/DC coverage under their standards. Apply the standard where one exists. Never present a recommended target as a project gate. Present it as a recommendation with a rationale.
+These defaults are starting points that may be adjusted. Projects governed by a safety or regulatory standard may require condition or MC/DC coverage. Apply the standard where one exists. Never present a recommended target as a project gate. Present it as a recommendation with a rationale.
 
 ## Collect valid measurements
 
