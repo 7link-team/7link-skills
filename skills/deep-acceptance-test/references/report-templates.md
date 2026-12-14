@@ -1,6 +1,6 @@
 # Report Templates
 
-Use these templates for every round. Write headings and prose in the report language. Keep IDs, status codes, severity codes, field keys, and the bold section labels of case blocks exactly as they appear here, or use the translations that `scripts/export_cases.py` accepts, so reports can be compared and parsed across rounds. Replace each `<...>` placeholder. Do not delete a required field. If a field does not apply, write `N/A` and the reason.
+Use these templates for every round. Write headings and prose in the report language. Keep IDs, status codes, severity codes, field keys, and the bold section labels of case blocks in English, exactly as they appear here, so reports can be compared and parsed across rounds. Replace each `<...>` placeholder. Do not delete a required field. If a field does not apply, write `N/A` and the reason.
 
 ## Identifiers
 
@@ -102,14 +102,14 @@ Write titles as the behavior verified, for example "Verify a saved channel keeps
 
 ## Spreadsheet export
 
-Teams usually execute and track cases in a test-management tool. Export each module's cases with `scripts/export_cases.py`, run through the interpreter, for example `python scripts/export_cases.py`. For each module it writes a full functional workbook and a smoke workbook containing the cases tagged `smoke`. Steps and expected results are numbered to match, as `【1】…` for `--lang zh` or `[1]…` for `--lang en`.
+Teams usually execute and track cases in a test-management tool. Export each module's cases with `scripts/export_cases.py`, run through the interpreter, for example `python scripts/export_cases.py`. For each module it writes a full functional workbook and a smoke workbook containing the cases tagged `smoke`. Steps and expected results are numbered to match, as `[1]…` by default.
 
 ```bash
 python scripts/export_cases.py reports/deep-acceptance/case-library/modules -o reports/deep-acceptance/case-library/exports \
-  --lang zh --directory-prefix "<version>|<platform>" --owner <owner>
+  --labels <team-labels.json> --directory-prefix "<version>|<platform>" --owner <owner>
 ```
 
-The default columns are title, directory, preconditions, steps, expected results, owner, priority, and type, with the directory written as `<prefix>|<set>|<module>|<feature>`. If the project's import template differs, pass `--columns`, choosing from `id`, `title`, `directory`, `preconditions`, `steps`, `expected`, `owner`, `priority`, `type`, `ac`, `fp`, and `tags`. Pass `--case-type` to export each case's own type. Pass `--format csv` when no spreadsheet library is available. The Markdown case files remain the source. Regenerate the exports after every change, and never edit the exports by hand.
+The default columns are title, directory, preconditions, steps, expected results, owner, priority, and type, with the directory written as `<prefix>|<set>|<module>|<feature>`. If the project's import template differs, pass `--columns`, choosing from `id`, `title`, `directory`, `preconditions`, `steps`, `expected`, `owner`, `priority`, `type`, `ac`, `fp`, and `tags`. Pass `--case-type` to export each case's own type. Pass `--labels` with a JSON file to translate headers, set names, type values, and the step-number format into the team's language and import template. Pass `--format csv` when no spreadsheet library is available. The Markdown case files remain the source. Regenerate the exports after every change, and never edit the exports by hand.
 
 ## `05-execution.md`: gates and batches
 

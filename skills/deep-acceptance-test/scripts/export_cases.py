@@ -9,52 +9,48 @@ Falls back to UTF-8 CSV when openpyxl is not installed.
 
 Usage:
   python export_cases.py <case files or dirs...> -o <out dir>
-      [--lang zh|en] [--directory-prefix "V1.0.1|Platform"] [--owner QA]
+      [--labels labels.json] [--directory-prefix "v1.0|Platform"] [--owner QA]
       [--columns title,directory,preconditions,steps,expected,owner,priority,type]
       [--format xlsx|csv] [--case-type]
 
 By default the type column holds the set label (functional or smoke), as most
 import formats expect. Pass --case-type to export each case's own Type field.
+
+--labels points to a JSON file that overrides any output label, to match the
+team's language and import template. Keys: id, title, directory, preconditions,
+steps, expected, owner, priority, type, ac, fp, tags, data, functional, smoke,
+functional_type, smoke_type, and num (step number format, e.g. "({})").
 """
 import argparse
 import csv
+import json
 import re
 import sys
 from pathlib import Path
 
 LABELS = {
-    "en": {
-        "id": "Case ID", "title": "Title", "directory": "Directory",
-        "preconditions": "Preconditions", "steps": "Steps", "expected": "Expected results",
-        "owner": "Owner", "priority": "Priority", "type": "Type", "ac": "AC",
-        "fp": "Function point", "tags": "Tags", "data": "Test data",
-        "functional": "functional test cases", "smoke": "smoke test cases",
-        "functional_type": "Functional", "smoke_type": "Smoke", "num": "[{}]",
-    },
-    "zh": {
-        "id": "用例ID", "title": "标题", "directory": "目录",
-        "preconditions": "前置条件", "steps": "步骤描述", "expected": "预期结果",
-        "owner": "负责人", "priority": "优先级", "type": "类型", "ac": "关联AC",
-        "fp": "功能点", "tags": "标签", "data": "测试数据",
-        "functional": "功能测试用例", "smoke": "冒烟测试用例",
-        "functional_type": "功能测试", "smoke_type": "冒烟测试", "num": "【{}】",
-    },
+    "id": "Case ID", "title": "Title", "directory": "Directory",
+    "preconditions": "Preconditions", "steps": "Steps", "expected": "Expected results",
+    "owner": "Owner", "priority": "Priority", "type": "Type", "ac": "AC",
+    "fp": "Function point", "tags": "Tags", "data": "Test data",
+    "functional": "functional test cases", "smoke": "smoke test cases",
+    "functional_type": "Functional", "smoke_type": "Smoke", "num": "[{}]",
 }
 DEFAULT_COLUMNS = "title,directory,preconditions,steps,expected,owner,priority,type"
 
-# Accept English keys from the template plus common translations.
+# Field keys and section labels in case blocks stay in English (see report-templates.md).
 FIELD_ALIASES = {
-    "ac": ["ac", "关联ac"],
-    "fp": ["function point / test point", "function point", "功能点 / 测试点", "功能点"],
-    "feature": ["feature", "功能", "子模块"],
-    "priority": ["priority", "优先级"],
-    "type": ["type", "类型", "用例类型"],
-    "tags": ["tags", "标签"],
+    "ac": ["ac"],
+    "fp": ["function point / test point", "function point"],
+    "feature": ["feature"],
+    "priority": ["priority"],
+    "type": ["type"],
+    "tags": ["tags"],
 }
 SECTION_ALIASES = {
-    "preconditions": ["preconditions", "前置条件"],
-    "data": ["test data", "测试数据"],
-    "steps": ["steps and expected results", "steps", "步骤与预期结果", "测试步骤", "步骤"],
+    "preconditions": ["preconditions"],
+    "data": ["test data"],
+    "steps": ["steps and expected results", "steps"],
 }
 
 CASE_RE = re.compile(r"^###\s+(TC-[A-Z0-9]+-\d+[a-z]?)\s+(.*)$")
@@ -181,7 +177,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("inputs", nargs="+", type=Path)
     ap.add_argument("-o", "--out", type=Path, required=True)
-    ap.add_argument("--lang", choices=LABELS, default="en")
+    ap.add_argument("--labels", type=Path, help="JSON file overriding output labels")
     ap.add_argument("--directory-prefix", default="")
     ap.add_argument("--owner", default="")
     ap.add_argument("--columns", default=DEFAULT_COLUMNS)
@@ -189,7 +185,9 @@ def main():
     ap.add_argument("--case-type", action="store_true")
     args = ap.parse_args()
     args.columns = [c.strip() for c in args.columns.split(",") if c.strip()]
-    lab = LABELS[args.lang]
+    lab = dict(LABELS)
+    if args.labels:
+        lab.update(json.loads(args.labels.read_text(encoding="utf-8")))
     unknown = [c for c in args.columns if c not in lab]
     if unknown:
         ap.error("unknown columns: " + ", ".join(unknown))
@@ -206,8 +204,7 @@ def main():
         empty = [c["id"] for c in cases if not c["steps"]]
         if empty:
             print(f"warning: {fp.name}: cases without steps: {', '.join(empty)}", file=sys.stderr)
-        smoke = [c for c in cases if "smoke" in c["fields"].get("tags", "").lower()
-                 or "冒烟" in c["fields"].get("tags", "")]
+        smoke = [c for c in cases if "smoke" in c["fields"].get("tags", "").lower()]
         stem = lambda kind: re.sub(r"\s+", "_", f"{module}_{lab[kind]}")
         out = write(args.out / f"{stem('functional')}.xlsx", header,
                     [to_row(c, module, args, lab, False) for c in cases], args.format)
