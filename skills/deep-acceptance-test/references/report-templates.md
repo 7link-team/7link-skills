@@ -9,7 +9,7 @@ Use these templates for every round. Write headings and prose in the report lang
 | Acceptance criterion | `AC-001` | Stable across rounds. Never renumber |
 | Module code | `AUTH`, `NOTIFY`, `BOARD`, … | 2–8 uppercase letters, defined in the `04-test-cases.md` index |
 | Test case | `TC-<MODULE>-001` | Stable across rounds. Retired cases keep their ID with status `N/A` and a reason |
-| Defect | `DEF-001` | Stable across rounds and retests |
+| Defect | `DEF-001` | Unique under the report root. Continue from the highest ID in `defect-tracker.md`. Never restart numbering in a new round. A defect seen again keeps its ID |
 | Gate | `GATE-01` | One per project check or suite run |
 
 ## Case granularity
@@ -134,7 +134,8 @@ Write one section per defect. In a file with no defects, write one line saying n
 | Field | Value |
 | --- | --- |
 | Severity | S1 |
-| Status | OPEN / PENDING_VERIFICATION / VERIFIED_FIXED / REOPENED |
+| Status | OPEN / IN_PROGRESS / PENDING_VERIFICATION / VERIFIED_FIXED / REOPENED / DEFERRED / NOT_A_DEFECT (see [Defect tracker](#defect-trackermd-fix-tracking-across-rounds)) |
+| Fix progress | <e.g. `2/3`: fixed for SQLite and PostgreSQL. MySQL not yet fixed or verified> |
 | Cause category | Logic / Data / Permission / Contract / Concurrency / Time / UI / Config / Performance |
 | AC / TC | AC-003 / TC-IMPORT-002 |
 | Build and environment | <commit>, <env> |
@@ -157,10 +158,45 @@ Write one section per defect. In a file with no defects, write one line saying n
 
 **Fix guidance and retest conditions:** <invariant to restore, regression assertion, cases to rerun>
 
-**History**
-| Date | Build | Status | Note |
-| --- | --- | --- | --- |
+**Fix record** (append rows. Never rewrite the original observation above)
+| Date | Status | Change (commit / PR) | Scope fixed | Remaining | Verification (case, build, result) | Next action |
+| --- | --- | --- | --- | --- | --- | --- |
+| <date> | OPEN | — | — | <all affected paths> | — | <owner / plan> |
 ```
+
+## `defect-tracker.md`: fix tracking across rounds
+
+Each round folder is a dated snapshot. Fix progress happens later, so keep one tracker at the report root: `reports/deep-acceptance/defect-tracker.md`. It is the single source of truth for the current state of every defect. A machine-readable copy such as `defect-tracker.csv` is optional. If one exists, it must be generated from the same data, or updated in the same change, so the two never disagree.
+
+```markdown
+# Defect tracker
+
+Last updated: <YYYY-MM-DD HH:mm, UTC offset> by <round or fix commit>
+
+| DEF | Title | Severity | Status | Fix progress | Found in | Fix (commit / PR) | Verified in | Remaining / next action |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DEF-001 | <title> | S1 | PENDING_VERIFICATION | 2/3 engines | [round](2026-12-12_105443-x/failed/S1-high.md#def-001-...) | <sha> | — | MySQL retest |
+
+Open by severity: S0 <n> · S1 <n> · S2 <n> · S3 <n>
+```
+
+| Status | Meaning | Required evidence |
+| --- | --- | --- |
+| `OPEN` | Confirmed and not yet being fixed | Defect record |
+| `IN_PROGRESS` | A fix is underway or partly merged | Fix progress lists what is done and what remains |
+| `PENDING_VERIFICATION` | A fix exists for the whole stated scope but has not been retested on a candidate build | Commit or PR. Retest cases named |
+| `VERIFIED_FIXED` | A retest on a named build passed for the whole scope, including related instances and regression cases | Retest round, build, case results |
+| `REOPENED` | Seen again after a fix, or the fix was incomplete | New evidence and the build where it was seen |
+| `DEFERRED` | Knowingly left open by an authorized decision | Approver, reason, risk, target version or date |
+| `NOT_A_DEFECT` | Disproven, duplicate, or working as specified | Reason, plus the surviving `DEF` ID for duplicates |
+
+**Sync rule.** Whenever a fix is made, merged, retested, deferred, or reverted, update all of these in the same change:
+
+1. The tracker row: status, fix progress, fix commit, verification, and next action.
+2. A new row in the defect's **Fix record** in the round where it was found. Append only. Never edit the original observation.
+3. Every other artifact that lists the defect, in any format: md, csv, json, a spreadsheet, or a summary table. If a project issue tracker is linked, record its ID, and update it only when authorized.
+
+A partial fix is `IN_PROGRESS`, never `VERIFIED_FIXED`. Spell out which paths, engines, platforms, or instances are done and which remain. A defect becomes `VERIFIED_FIXED` only through a retest round. Writing the fix code alone does not make it verified.
 
 ## `audits/<area>.md`: specialist audits
 
@@ -231,6 +267,8 @@ Coverage: <one line from 07-coverage-analysis.md>.
 List passed case IDs grouped by module. For each case, give a one-line observation and a link to the case block. Do not repeat the steps.
 
 ## Evidence layout
+
+Also create or update `defect-tracker.md` at the report root in every round. See above.
 
 ```text
 evidence/

@@ -7,6 +7,8 @@ Use the user's designated report root or the project's convention. Default to `r
 Every round uses this layout and the templates in [Report templates](report-templates.md). Always create every numbered file and every `failed/` file. When one does not apply, state that in the file.
 
 ```text
+reports/deep-acceptance/
+  defect-tracker.md    # current status and fix progress of every DEF, across rounds
 reports/deep-acceptance/YYYY-MM-DD_HHmmss-<target>/
   00-summary.md
   01-coverage.md
@@ -82,6 +84,7 @@ Use stable IDs such as `DEF-001`.
 - **Reproduction or review** includes synthetic inputs, role alias, prerequisites, minimal ordered steps, observations, and cleanup. For defensive security or static findings, cite source locations, control evidence, and expected protection.
 - **Evidence** includes source file and line at the tested revision, test or command, relevant output, time and correlation IDs, or redacted screenshots, state comparisons, logs, and traces. Identify whether evidence is static, runtime, simulated, or from CI. Redact secrets and personal data before archiving.
 - **Remediation and retest** includes the change location, desired invariant, related instances, regression assertion, retest conditions, and verified workarounds where available.
+- **Fix tracking.** Each fix, partial fix, retest, deferral, or revert appends a row to the defect's fix record. In the same change, it updates `defect-tracker.md` and every other md, csv, or json artifact that lists the defect. See [Report templates](report-templates.md).
 
 ## Severity and decision
 

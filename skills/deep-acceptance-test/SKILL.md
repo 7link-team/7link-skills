@@ -56,10 +56,11 @@ Reconcile `AC` → `TC` → run or manual result → evidence → defect. Before
 - [ ] Every case has exactly one standard status for this round. No `PARTIAL`. Reuse is recorded as provenance.
 - [ ] Every `FAIL` links a `DEF`. Every `DEF` has expected, actual, reproduction, evidence, and severity.
 - [ ] Evidence for each executed case is under `evidence/`, or has a recorded external location and digest.
+- [ ] `defect-tracker.md` lists every `DEF` with its current status and fix progress, and agrees with every md, csv, or json file that mentions the defect.
 - [ ] Counts in `00-summary.md` and `04-test-cases.md` match the case files. All links resolve. For release acceptance, confirm the following on the final candidate:
 
 - Mandatory gates and real core workflows pass.
 - Required defects are resolved.
 - Remaining conclusions have current evidence.
 
-Halt affected tests when the environment is contaminated, an unexpected side effect occurs, or a stop threshold is reached. Make fixes or release changes only within the scope the user authorizes.
+Halt affected tests when the environment is contaminated, an unexpected side effect occurs, or a stop threshold is reached. Make fixes or release changes only within the scope the user authorizes. When you fix a defect, or learn that one was fixed, update its fix record and `defect-tracker.md` in the same change. Keep it `IN_PROGRESS` or `PENDING_VERIFICATION` until a retest round verifies the whole scope.
