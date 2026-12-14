@@ -49,7 +49,7 @@ Record a state inventory for each page: every piece of state the user can change
 ## History behavior
 
 - **Navigation adds a history entry.** Opening a resource, switching tabs, moving between wizard steps, and changing pages all add an entry, so Back returns to the previous view.
-- **Continuous input replaces the current entry.** Typing in a search box or dragging a slider updates the URL with debounced `replaceState`, so Back is not flooded with intermediate states.
+- **Continuous input replaces the current entry.** Typing in a search box or dragging a slider updates the URL by replacing the current history entry, debounced, so Back is not flooded with intermediate states.
 - Changing a filter or search term resets pagination to the first page, and that parameter disappears from the URL.
 - Back and Forward restore filters, page, selection, and scroll position, without a full reload where the app is a single-page application.
 

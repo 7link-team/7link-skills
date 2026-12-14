@@ -27,7 +27,7 @@ distributed lock / lease  ->  dynamic worker ID allocation  ->  Snowflake genera
 
 ### 2.1 Distributed lock
 
-The lock may be built on Redis, ZooKeeper, etcd, a database, or the platform's coordinator. Verify:
+The lock may be built on any coordination service, key-value store, or database the project uses. Verify:
 
 - **Ownership.** Each holder sets a unique owner token. Release and renewal compare the token and act atomically, for example with compare-and-delete, so one holder never releases another holder's lock.
 - **Expiry.** Each lock has a TTL. Long holders renew it with a watchdog or heartbeat. If renewal fails, the holder stops the protected work.
@@ -56,9 +56,9 @@ Run N instances, at least 3, each with M concurrent threads, for a sustained per
 
 ### 2.5 Storage, API, and clients
 
-- **Database.** Columns are `BIGINT` or the engine's 64-bit equivalent, with no truncation in ORM mappings, caches, search indexes, or message schemas.
-- **API.** JSON APIs serialize 64-bit IDs as **strings**. JavaScript `Number` loses precision above 2^53. Check the contract types, such as `type: string` in OpenAPI, request parsing of string IDs, and every client. Front-end code must never convert these IDs to numbers.
-- **Exports.** Spreadsheet exports format IDs as text so the spreadsheet does not round them or switch to scientific notation.
+- **Database.** Columns use the engine's 64-bit integer type, with no truncation in ORM mappings, caches, search indexes, or message schemas.
+- **API.** JSON APIs serialize 64-bit IDs as **strings**. Many JSON clients, including browsers, parse numbers as double-precision floats and lose precision above 2^53. Check the contract types, such as `type: string` in OpenAPI, request parsing of string IDs, and every client. Front-end code must never convert these IDs to numbers.
+- **Exports.** Exported files format IDs as text so spreadsheet tools do not round them or switch to scientific notation.
 - **Security.** Snowflake IDs are predictable and are not secrets. Access to records by ID still requires the checks in [Access control](access-control.md).
 - **Legacy.** In legacy systems that still use auto-increment or UUIDs, verify the documented mapping or migration, and verify that old and new IDs do not collide.
 
@@ -68,7 +68,7 @@ Run N instances, at least 3, each with M concurrent threads, for a sustained per
 
 | Layer | Requirement | How to verify |
 | --- | --- | --- |
-| Database | Server and session time zones are UTC, or the column type stores an absolute instant, such as `timestamptz`. Default values like `NOW()` produce UTC | Inspect server, session, and driver settings. Insert through the application and read back raw values |
+| Database | Server and session time zones are UTC, or the column type stores an absolute instant. Default values like `NOW()` produce UTC | Inspect server, session, and driver settings. Insert through the application and read back raw values |
 | Driver and ORM | The connection time zone is set explicitly. No implicit conversion happens through the host's default zone | Run the application with the host and runtime time zone set to non-UTC zones, at least one with a positive offset and one that observes DST. Stored values must not change |
 | Back end | The process uses UTC, or code never relies on the default zone. Time comes from an injectable clock. Calculations use instant types | Search for calls to the default time zone or local-date APIs in business code. Run tests under several `TZ` values |
 | API | Timestamps are ISO 8601 with `Z` or an explicit offset, or epoch milliseconds, as documented in the contract. Requests that carry offsets are accepted and normalized | Send the same instant with different offsets. Expect identical stored results |
@@ -86,7 +86,7 @@ Record the results in `audits/distributed.md`, with one subsection each for clus
 
 - **`S0`**: duplicate IDs, or a lock that allows concurrent conflicting writes to money or core data.
 - **`S1`**:
-  - IDs truncated by JavaScript or Excel in a core workflow
+  - IDs truncated by clients or exported files in a core workflow
   - Jobs that run more than once with side effects
   - Times stored as host-local values and shifted between layers
 - **`S2`**:
